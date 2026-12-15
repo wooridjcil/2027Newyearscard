@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>우리동작 연하장</title>
+
+<style>
+img[src="card1.png"] {
+  display: block;
+  max-width: 100%;
+  max-height: 100dvh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  font-family: sans-serif;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+img {
+  width: 100%;
+  display: block;
+}
+
+/* 화면에는 안 보이지만 보이스오버는 읽는 글씨 */
+.voice-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0,0,0,0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* 오디오 플레이어 숨김 */
+audio {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <img src="card1.png" alt="우리동작 연하장">
+
+  <div class="voice-text">
+근하신년 2027년 정미년
+새로운 시작은 언제나 우리에게 희망과 설렘을 안겨줍니다.
+지난 한 해 함께해 주시고 따뜻한 응원을 보내주신 모든 분께 깊이 감사드립니다.
+다가오는 정미년에도 더 많이 웃고, 서로에게 든든한 힘이 되어 지역사회에서 함께 나아가는 한 해가 되기를 소망합니다.
+일상 속 작은 기쁨이 가득하고, 건강과 행복이 늘 함께하는 새해를 맞이하시길 기원합니다.
+새해 복 많이 받으십시오.
+우리동작장애인자립생활센터장 강윤택 드림
+  </div>
+
+</div>
+
+<audio id="bgm" muted autoplay playsinline>
+  <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener('load', async function () {
+
+  const audio = document.getElementById('bgm');
+
+  try {
+    await audio.play();
+
+    setTimeout(() => {
+      audio.muted = false;
+      audio.volume = 1.0;
+    }, 300);
+
+  } catch (e) {
+    console.log("자동재생 차단");
+
+    document.body.addEventListener('click', async function () {
+      audio.muted = false;
+      audio.volume = 1.0;
+      await audio.play();
+    }, { once: true });
+  }
+
+});
+</script>
+
+</body>
+</html>
